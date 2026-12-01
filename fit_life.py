@@ -10,6 +10,7 @@ sep_small = (("-" * 3) + ("=" * 5) + ("-" * 3))
 
 # Задаёт вопрос и принимает в ответ только цифры (float)
 def chek_answer(question):
+    """Задаёт вопрос и принимает в ответ только цифры."""
     while True:
 
         try:
@@ -19,12 +20,15 @@ def chek_answer(question):
 
         except ValueError:
 
-            print(f"{sep_big}\n{sep_small} Неверный формат ввода!\n{sep_big}")
+            print(f"""{sep_big}
+{sep_small} Неверный формат ввода!
+{sep_big}""")
 
 
 # Получение имени и возрастапше
 print(sep_big)
-print(f"{sep_small} Приветствую! Бот FitLife готов помочь!\n{sep_big}")
+print(f"""{sep_small} Приветствую! Бот FitLife готов помочь!
+{sep_big}""")
 ask_name = input(f"{sep_small} Как Вас зовут?: ")
 user_name = ask_name.capitalize()
 print(sep_big)
@@ -32,7 +36,9 @@ user_age = chek_answer(f"{sep_small} Сколько Вам лет, {user_name}?:
 user_age = int(user_age)
 
 # Сбор данных
-print(f"{sep_big}\n{sep_small} Уточним информацию для расчётов\n{sep_big}")
+print(f"""{sep_big}
+{sep_small} Уточним информацию для расчётов
+{sep_big}""")
 user_weight = chek_answer(f"{sep_small} Укажите свой вес в киллограммах: ")
 user_weight = round(user_weight, 2)
 print(sep_big)
@@ -47,7 +53,8 @@ water_needed = (user_weight * WATER_PER_KG) / 1000
 water_needed = round(water_needed, 1)
 
 # Вывод результата: Имя, Возраст, ИМТ, Норма воды.
-print(f"{sep_big}\n{sep_small} Вот Ваш результат, {user_name}!")
+print(sep_big)
+print(f"{sep_small} Вот Ваш результат, {user_name}!")
 print(sep_big)
 print(f"{sep_small} Ваш возраст -------------------- {user_age}")
 print(f"{sep_small} Ваш Индекс Массы Тела ---------- {bmi}")
