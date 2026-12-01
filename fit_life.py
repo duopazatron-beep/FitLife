@@ -17,15 +17,15 @@ print(sep_big)
 
 while True:
 
-        try:
+    try:
 
-            ask_age = input(f"{sep_small} Сколько Вам лет, {user_name}?: ")
-            user_age = float(ask_age)
-            break
+        ask_age = input(f"{sep_small} Сколько Вам лет, {user_name}?: ")
+        user_age = float(ask_age)
+        break
 
-        except ValueError:
+    except ValueError:
 
-            print(f"""{sep_big}
+        print(f"""{sep_big}
 {sep_small} Неверный формат ввода!
 {sep_big}""")
 user_age = int(user_age)
@@ -37,15 +37,15 @@ print(f"""{sep_big}
 
 while True:
 
-        try:
+    try:
 
-            ask_weight = input(f"{sep_small} Укажите свой вес в киллограммах: ")
-            user_weight = float(ask_weight)
-            break
+        ask_weight = input(f"{sep_small} Укажите свой вес в киллограммах: ")
+        user_weight = float(ask_weight)
+        break
 
-        except ValueError:
+    except ValueError:
 
-            print(f"""{sep_big}
+        print(f"""{sep_big}
 {sep_small} Неверный формат ввода!
 {sep_big}""")
 user_weight = round(user_weight, 2)
@@ -53,17 +53,17 @@ print(sep_big)
 
 while True:
 
-        try:
+    try:
 
-            ask_height = input(f"{sep_small} Укажите свой рост в метрах: ")
-            user_height = float(ask_height)
-            break
+        ask_height = input(f"{sep_small} Укажите свой рост в метрах: ")
+        user_height = float(ask_height)
+        break
 
-        except ValueError:
+    except ValueError:
 
-            print(f"""{sep_big}
+        print(f"""{sep_big}
 {sep_small} Неверный формат ввода!
-{sep_big}""")            
+{sep_big}""")
 user_height = round(user_height, 2)
 
 # Расчёт ИМТ: вес / рост в квадрате
