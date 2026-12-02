@@ -2,84 +2,77 @@
 
 # Воды на кг в мл
 WATER_PER_KG = 30
+GRAM_IN_KG = 1000
 
 # Заглушки разделители
-sep_big = (("-" * 15) + ("=" * 30) + ("-" * 15))
-sep_small = (("-" * 3) + ("=" * 5) + ("-" * 3))
+SEP_BIG = (("-" * 15) + ("=" * 30) + ("-" * 15))
+SEP_SMALL = (("-" * 3) + ("=" * 5) + ("-" * 3))
 
 # Получение имени и возраста
-print(sep_big)
-print(f"""{sep_small} Приветствую! Бот FitLife готов помочь!
-{sep_big}""")
-ask_name = input(f"{sep_small} Как Вас зовут?: ")
+print(SEP_BIG)
+print(f"""{SEP_SMALL} Приветствую! Бот FitLife готов помочь!
+{SEP_BIG}""")
+ask_name = input(f"{SEP_SMALL} Как Вас зовут?: ")
 user_name = ask_name.capitalize()
-print(sep_big)
+print(SEP_BIG)
+
 
 while True:
-
     try:
-
-        ask_age = input(f"{sep_small} Сколько Вам лет, {user_name}?: ")
+        ask_age = input(f"{SEP_SMALL} Сколько Вам лет, {user_name}?: ")
         user_age = float(ask_age)
         break
-
     except ValueError:
+        print(f"""{SEP_BIG}
+{SEP_SMALL} Неверный формат ввода!
+{SEP_BIG}""")
 
-        print(f"""{sep_big}
-{sep_small} Неверный формат ввода!
-{sep_big}""")
 user_age = int(user_age)
 
 # Сбор данных
-print(f"""{sep_big}
-{sep_small} Уточним информацию для расчётов
-{sep_big}""")
+print(f"""{SEP_BIG}
+{SEP_SMALL} Уточним информацию для расчётов
+{SEP_BIG}""")
+
 
 while True:
-
     try:
-
-        ask_weight = input(f"{sep_small} Укажите свой вес в киллограммах: ")
+        ask_weight = input(f"{SEP_SMALL} Укажите свой вес в киллограммах: ")
         user_weight = float(ask_weight)
         break
-
     except ValueError:
+        print(f"""{SEP_BIG}
+{SEP_SMALL} Неверный формат ввода!
+{SEP_BIG}""")
 
-        print(f"""{sep_big}
-{sep_small} Неверный формат ввода!
-{sep_big}""")
 user_weight = round(user_weight, 2)
-print(sep_big)
+print(SEP_BIG)
+
 
 while True:
-
     try:
-
-        ask_height = input(f"{sep_small} Укажите свой рост в метрах: ")
+        ask_height = input(f"{SEP_SMALL} Укажите свой рост в метрах: ")
         user_height = float(ask_height)
         break
-
     except ValueError:
+        print(f"""{SEP_BIG}
+{SEP_SMALL} Неверный формат ввода!
+{SEP_BIG}""")
 
-        print(f"""{sep_big}
-{sep_small} Неверный формат ввода!
-{sep_big}""")
 user_height = round(user_height, 2)
 
 # Расчёт ИМТ: вес / рост в квадрате
-bmi = (user_weight * 100) / ((user_height ** 2) * 100)
-bmi = round(bmi, 1)
+bmi = round((user_weight * 100) / ((user_height ** 2) * 100), 1)
 # Расчёт воды: вес * 30 мл
-water_needed = (user_weight * WATER_PER_KG) / 1000
-water_needed = round(water_needed, 1)
+water_needed = round((user_weight * WATER_PER_KG) / GRAM_IN_KG, 1)
 
 # Вывод результата: Имя, Возраст, ИМТ, Норма воды.
-print(sep_big)
-print(f"{sep_small} Вот Ваш результат, {user_name}!")
-print(sep_big)
-print(f"{sep_small} Ваш возраст -------------------- {user_age}")
-print(f"{sep_small} Ваш Индекс Массы Тела ---------- {bmi}")
-print(f"{sep_small} Норма потребление воды в день -- {water_needed} л")
-print(sep_big)
-print(f"{sep_small} Не забывайте думать о себе! Приятного дня.")
-print(sep_big)
+print(SEP_BIG)
+print(f"{SEP_SMALL} Вот Ваш результат, {user_name}!")
+print(SEP_BIG)
+print(f"{SEP_SMALL} Ваш возраст -------------------- {user_age}")
+print(f"{SEP_SMALL} Ваш Индекс Массы Тела ---------- {bmi}")
+print(f"{SEP_SMALL} Норма потребление воды в день -- {water_needed} л")
+print(SEP_BIG)
+print(f"{SEP_SMALL} Не забывайте думать о себе! Приятного дня.")
+print(SEP_BIG)
